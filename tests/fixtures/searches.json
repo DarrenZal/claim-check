@@ -1,0 +1,163 @@
+{
+  "search": {
+    "(\"QZ-84\"[tiab])": {
+      "count": "15",
+      "idlist": []
+    },
+    "(\"QZ-84\"[tiab]) NOT \"Vellune-9\"[tiab]": {
+      "count": "14",
+      "idlist": [
+        "990000051",
+        "990000052",
+        "990000053",
+        "990000054",
+        "990000055",
+        "990000056",
+        "990000057",
+        "990000058"
+      ]
+    },
+    "(\"Vellune-9\"[tiab] OR \"Vellune9\"[tiab])": {
+      "count": "43",
+      "idlist": [
+        "990000001",
+        "990000002",
+        "990000003",
+        "990000004",
+        "990000005",
+        "990000006",
+        "990000007",
+        "990000008",
+        "990000009",
+        "990000010",
+        "990000011",
+        "990000012",
+        "990000013",
+        "990000014",
+        "990000015",
+        "990000016",
+        "990000017",
+        "990000018",
+        "990000019",
+        "990000020",
+        "990000021",
+        "990000022",
+        "990000023",
+        "990000024",
+        "990000025",
+        "990000026",
+        "990000027",
+        "990000028",
+        "990000029",
+        "990000030",
+        "990000031",
+        "990000032",
+        "990000033",
+        "990000034",
+        "990000035",
+        "990000036",
+        "990000037",
+        "990000038",
+        "990000039",
+        "990000040",
+        "990000041",
+        "990000042",
+        "990000043"
+      ]
+    },
+    "(\"Vellune-9\"[tiab] OR \"Vellune9\"[tiab]) AND humans[mh]": {
+      "count": "3",
+      "idlist": []
+    },
+    "(\"Vellune-9\"[tiab] OR \"Vellune9\"[tiab]) AND clinical trial[pt]": {
+      "count": "0",
+      "idlist": []
+    },
+    "(\"Vellune-9\"[tiab] OR \"Vellune9\"[tiab]) AND randomized controlled trial[pt]": {
+      "count": "0",
+      "idlist": []
+    },
+    "(\"Vellune-9\"[tiab] OR \"Vellune9\"[tiab]) AND (systematic review[pt] OR meta-analysis[pt]) AND (\"balance\"[tiab] OR \"stability\"[tiab]) AND hasabstract NOT (medline[sb] NOT humans[mh]) NOT (animals[mh] NOT humans[mh])": {
+      "count": "1",
+      "idlist": [
+        "990000004"
+      ]
+    },
+    "(\"Vellune-9\"[tiab] OR \"Vellune9\"[tiab]) AND hasabstract NOT (medline[sb] NOT humans[mh]) NOT (animals[mh] NOT humans[mh])": {
+      "count": "42",
+      "idlist": [
+        "990000001",
+        "990000002",
+        "990000003",
+        "990000004",
+        "990000005",
+        "990000006",
+        "990000007",
+        "990000008",
+        "990000009",
+        "990000010",
+        "990000011",
+        "990000012",
+        "990000013",
+        "990000014",
+        "990000015",
+        "990000016",
+        "990000017",
+        "990000018",
+        "990000019",
+        "990000020",
+        "990000021",
+        "990000022",
+        "990000023",
+        "990000024",
+        "990000025",
+        "990000026",
+        "990000027",
+        "990000028",
+        "990000029",
+        "990000030",
+        "990000031",
+        "990000032",
+        "990000033",
+        "990000034",
+        "990000035",
+        "990000036",
+        "990000037",
+        "990000038",
+        "990000039",
+        "990000040",
+        "990000041",
+        "990000042"
+      ]
+    },
+    "(\"Vellune-9\"[tiab] OR \"Vellune9\"[tiab]) AND (systematic review[pt] OR meta-analysis[pt]) AND (\"balance\"[tiab]) AND hasabstract NOT (medline[sb] NOT humans[mh]) NOT (animals[mh] NOT humans[mh])": {
+      "count": "1",
+      "idlist": [
+        "990000004"
+      ]
+    },
+    "(\"Vellune-9\"[tiab] OR \"Vellune9\"[tiab]) AND (randomized controlled trial[pt] OR controlled clinical trial[pt] OR clinical trial[pt] OR randomized[ti] OR randomised[ti]) AND (\"balance\"[tiab] OR \"stability\"[tiab]) AND hasabstract NOT (medline[sb] NOT humans[mh]) NOT (animals[mh] NOT humans[mh])": {
+      "count": "0",
+      "idlist": []
+    },
+    "(\"Vellune-9\"[tiab] OR \"Vellune9\"[tiab]) AND (randomized controlled trial[pt] OR controlled clinical trial[pt] OR clinical trial[pt] OR randomized[ti] OR randomised[ti]) AND (\"balance\"[tiab]) AND hasabstract NOT (medline[sb] NOT humans[mh]) NOT (animals[mh] NOT humans[mh])": {
+      "count": "0",
+      "idlist": []
+    }
+  },
+  "fetch": {
+    "990000001,990000002,990000003,990000004,990000005,990000006,990000007,990000008,990000009,990000010,990000011,990000012,990000013,990000014,990000015,990000016,990000017,990000018,990000019,990000020,990000021,990000022,990000023,990000024,990000025,990000026,990000027,990000028,990000029,990000030,990000031,990000032,990000033,990000034,990000035,990000036,990000037,990000038,990000039,990000040,990000041,990000042,990000043": "papers.xml",
+    "990000051,990000052,990000053,990000054,990000055,990000056,990000057,990000058": "titles.xml"
+  },
+  "registry": {
+    "query.intr=%22Vellune-9%22+OR+%22Vellune9%22&countTotal=true&pageSize=1&fields=NCTId": {
+      "totalCount": 4
+    },
+    "query.intr=%22Vellune-9%22+OR+%22Vellune9%22&countTotal=true&pageSize=1&fields=NCTId&filter.overallStatus=COMPLETED": {
+      "totalCount": 1
+    },
+    "query.intr=%22Vellune-9%22+OR+%22Vellune9%22&countTotal=true&pageSize=1&fields=NCTId&filter.advanced=AREA%5BHasResults%5Dtrue": {
+      "totalCount": 0
+    }
+  }
+}

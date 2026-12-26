@@ -1,0 +1,128 @@
+{
+  "status": "done",
+  "claim": "BPC-157 helps a sore elbow",
+  "words": {
+    "refuse": false,
+    "is_claim": true,
+    "names": [
+      "BPC-157",
+      "BPC 157",
+      "BPC157",
+      "PL 14736",
+      "PL14736",
+      "bepecin"
+    ],
+    "confused": [
+      "TB-500"
+    ],
+    "effects": [
+      "elbow pain",
+      "epicondylitis",
+      "tendinopathy",
+      "tendinopathies",
+      "tendon injury"
+    ],
+    "dropped": []
+  },
+  "counts": {
+    "papers": 239,
+    "humans": 58,
+    "clinical": 0,
+    "controlled": 0,
+    "sample": 239,
+    "author": 175,
+    "retracted": 1,
+    "read": 127,
+    "excluded": 1,
+    "possible": 128,
+    "complete": true,
+    "registered": 4,
+    "completed": 1,
+    "results": 0,
+    "registry_url": "https://clinicaltrials.gov/search?intr=%22BPC-157%22+OR+%22BPC+157%22+OR+%22BPC157%22+OR+%22PL+14736%22+OR+%22PL14736%22+OR+%22bepecin%22"
+  },
+  "model": "claude-cli:claude-sonnet-5-6",
+  "fake": false,
+  "studies": [
+    {
+      "pmid": "43122278",
+      "title": "Rising documented use of unapproved BPC-157 and associated patient-reported outcomes curated from clinical notes.",
+      "year": "2026",
+      "finding_quote": "Propensity-matched comparisons with corticosteroid, platelet-rich plasma or non-aspirin NSAID initiators found no significant difference in documented improvement but cannot estimate effectiveness: BPC-157 was indexed at first documentation, not initiation, and concurrent treatments were not excluded.",
+      "people_quote": "Of 1536 patients with a note mentioning BPC-157, 1039 (67.6%) had confirmed documented use; newly documented users rose 22-fold, from 23 in 2020 to 508 in 2025 (18-fold per capita).",
+      "kind": "comparison without randomisation",
+      "human": true,
+      "tests": false,
+      "mixture": false,
+      "pooled": false,
+      "people": 1039,
+      "direction": null,
+      "sort": "people"
+    },
+    {
+      "pmid": "34324435",
+      "title": "Intra-Articular Injection of BPC 157 for Multiple Types of Knee Pain.",
+      "year": "2021",
+      "finding_quote": "In this group, 11 of the 12 patients (91.6%) had significant improvement in knee pain, whereas 1 patient (8.3 %) had no improvement.",
+      "people_quote": "Of the 17 patients in the study, 16 were contacted by phone to follow up on the status of their knee pain.",
+      "kind": "no comparison group",
+      "human": true,
+      "tests": false,
+      "mixture": false,
+      "pooled": false,
+      "people": 17,
+      "direction": null,
+      "sort": "people"
+    },
+    {
+      "pmid": "40131143",
+      "title": "Safety of Intravenous Infusion of BPC157 in Humans: A Pilot Study.",
+      "year": "2025",
+      "finding_quote": "Intravenous infusion of up to [amount] of BPC-157 in 2 healthy adults showed no adverse effects and was well-tolerated.",
+      "people_quote": "Two patients participated: a 58-year-old Asian male and a 68-year-old Caucasian female, each of whom had received intravenous BPC-157 before this trial.",
+      "kind": "no comparison group",
+      "human": true,
+      "tests": false,
+      "mixture": false,
+      "pooled": false,
+      "people": 2,
+      "direction": null,
+      "sort": "people"
+    },
+    {
+      "pmid": "39325560",
+      "title": "Effect of BPC-157 on Symptoms in Patients with Interstitial Cystitis: A Pilot Study.",
+      "year": "2024",
+      "finding_quote": "Complete resolution of symptoms after one treatment was reported in 10 of 12 patients, who rated their success at 100%.",
+      "people_quote": "Twelve women between the ages of 39 and 76 years with a mean age of 58.3 years participated in this trial at a private clinic.",
+      "kind": "no comparison group",
+      "human": true,
+      "tests": false,
+      "mixture": false,
+      "pooled": false,
+      "people": 12,
+      "direction": null,
+      "sort": "people"
+    }
+  ],
+  "reviews": [],
+  "sorts": {
+    "claim": 0,
+    "people": 4,
+    "other": 68,
+    "lab": 55
+  },
+  "unread": 0,
+  "confirmed": 8,
+  "offered": 8,
+  "discarded": 0,
+  "checked": "2026-12-24T01:03:39+07:00",
+  "label": "No study in people found for this",
+  "tally": "",
+  "trials": 0,
+  "share": "73% of the papers share one author.",
+  "gaps": [
+    "PubMed lists no randomised trial of it, for any use.",
+    "A search on ClinicalTrials.gov finds 4 studies. None has posted results."
+  ]
+}

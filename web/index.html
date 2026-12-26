@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>claim-check</title>
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:Fraunces;src:url(/fonts/fraunces-300_600-normal.woff2);font-weight:300 600}
+@font-face{font-family:Manrope;src:url(/fonts/manrope-400_700-normal.woff2);font-weight:400 700}
+:root{--paper:#fffdf8;--ink:#22363a;--pine:#254d50;--rust:#8a3c28;--sand:#e8dab6;--clay:#b65931;--line:#a4b6b4}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:500 clamp(17px,1.42vw,25px)/1.48 Manrope,sans-serif;overflow-wrap:anywhere}
+main{width:min(86%,1440px);margin:auto;padding-bottom:7vh}
+header,.brand,.tools,.meta,.saved a,.audit{display:flex;align-items:center;gap:1em}
+header,.saved a,.meta,.audit{justify-content:space-between}
+header{height:clamp(78px,11vh,125px);border-bottom:1px solid var(--line)}
+.brand{font:550 1.4em Fraunces,serif;letter-spacing:-.05em;gap:.42em;color:var(--pine)}
+svg{width:1.2em;height:1.2em;flex:none}
+a,button,summary{cursor:pointer;color:var(--pine);text-underline-offset:.23em}
+a:hover,summary:hover{color:var(--rust)}
+button,input{font:inherit;border:0;background:none;color:inherit;min-width:0}
+button{font-weight:700;padding:0}
+button:hover{text-decoration:underline;text-underline-offset:.22em}
+:focus-visible{outline:3px solid var(--rust);outline-offset:5px}
+h1,h2,p,blockquote{margin:0}
+h1,h2{font-family:Fraunces,serif;font-weight:450;letter-spacing:-.045em;line-height:1.04;text-wrap:balance}
+h1{font-size:clamp(54px,6.6vw,112px)}
+h2{font-size:2.1em}
+#start{max-width:1240px;margin:clamp(44px,8vh,110px) auto 0}
+#start h1{font-size:clamp(56px,7vw,119px);line-height:1.01}
+em{font-style:normal;color:var(--pine);background:linear-gradient(transparent 82%,var(--sand) 82%,var(--sand) 94%,transparent 94%)}
+form{display:flex;gap:.7em;margin:clamp(34px,6vh,74px) 0 .6em;font-size:1.28em}
+input{flex:1;border:1.5px solid var(--pine);border-radius:7px;padding:1em 1.1em;background:#fff}
+input::placeholder{color:#576b6d}
+.primary{display:flex;align-items:center;justify-content:center;gap:1em;padding:.9em 1.45em;background:var(--rust);color:var(--paper);border-radius:7px}
+.primary:hover{background:var(--pine);text-decoration:none}
+.primary svg{width:1em}
+.saved{margin:clamp(32px,6vh,76px) 0 0}
+.kicker{font-size:.78em;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--rust)}
+.saved a{border-bottom:1px solid var(--line);padding:.76em 0;text-decoration:none;font-weight:600;font-size:1.12em}
+.saved a:hover span:first-child{text-decoration:underline}
+.saved span+span{font-size:.8em;font-weight:500;white-space:nowrap;display:flex;align-items:center;gap:1em}
+.tools,.meta,.audit{font-size:.93em}
+#fake,#notice,.strong{color:var(--rust);font-weight:700}
+.hint,#notice{margin-top:.7em}
+#notice:empty{display:none}
+#notice button{margin-left:.7em;text-decoration:underline;text-underline-offset:.22em}
+#progress{margin-top:12vh}
+#progress h2{margin-bottom:1em}
+.step{padding:.48em 0;border-top:1px solid var(--line);font-size:1.5em;display:flex;gap:.5em;align-items:baseline}
+.step b{flex:none;color:var(--rust);font-family:Fraunces,serif;font-weight:500;font-size:1.45em}
+#stop{color:var(--rust);margin-top:1.5em}
+.meta{margin:4vh 0 1.4em;flex-wrap:wrap;gap:.4em;color:var(--pine)}
+#claim{font-size:1.32em;font-weight:600;margin-bottom:.55em}
+#limits{margin-top:.85em;color:var(--pine)}
+#label{color:var(--pine);max-width:21em}
+#tally{margin-top:.8em;font-weight:600;font-size:1.32em;line-height:1.35}
+.dots{display:flex;flex-wrap:wrap;gap:calc(var(--d)*.34);margin:1.5em 0 .9em;--d:clamp(15px,1.75vw,31px)}
+.dots.many{--d:clamp(11px,1.22vw,22px)}
+.dots.most{--d:clamp(9px,.98vw,18px)}
+.dots i,.key i{width:var(--d);height:var(--d);border-radius:50%;border:calc(var(--d)*.12) solid var(--line);background:none;flex:none}
+i.claim{background:var(--pine)!important;border-color:var(--pine)!important}
+i.people{background:var(--clay)!important;border-color:var(--clay)!important}
+i.other{border-color:#7f9694!important}
+i.lab{background:#a9bab8!important;border-color:#a9bab8!important}
+.key{display:flex;flex-wrap:wrap;gap:.35em 1.7em;--d:.86em;font-weight:600}
+.key span{display:flex;align-items:center;gap:.5em}
+.key b{font:500 1.5em/1 Fraunces,serif;flex:none}
+#read{margin-top:1.3em;padding-top:1.1em;border-top:1px solid var(--line)}
+#facts-now{margin:.35em 0 0;padding:0;list-style:none}
+#facts-now li{margin:.25em 0}
+.audit{margin:1.4em 0 .6em;flex-wrap:wrap;gap:.3em}
+details{color:var(--pine)}
+details p{padding:.5em 0}
+summary{font-weight:600;text-decoration:underline}
+#papers h2{margin:1.45em 0 .6em}
+.more{border-top:1px solid var(--line);padding:1.1em 0}
+article{display:grid;grid-template-columns:24% 1fr;gap:1.5em;padding:1.45em 0;border-top:1px solid var(--line)}
+article strong,article a{display:block}
+article a{font-size:.86em;margin-top:.8em}
+article details{margin-top:.5em;font-size:.93em}
+blockquote{font-size:1.1em}
+footer{border-top:1px solid var(--line);padding-top:1.4em;font-size:.92em}
+footer p+p{margin-top:.5em}
+@media(max-width:720px){
+main{width:89%}
+header{height:68px}
+.tools{font-size:.8em;gap:.6em}
+.brand{font-size:1.2em}
+#start h1,h1{font-size:clamp(40px,11vw,60px)}
+#start h1 br{display:none}
+form{flex-direction:column;font-size:1em}
+input{width:100%;padding:1em .75em}
+.saved a{align-items:start;flex-direction:column;gap:.4em;font-size:1em}
+.saved span+span{justify-content:space-between;width:100%}
+.key{flex-direction:column}
+#tally{font-size:1.1em}
+#claim{font-size:1.1em}
+article{grid-template-columns:1fr;gap:1em}
+h2{font-size:1.7em}
+.step{font-size:1.12em}
+}
+</style>
+<main>
+<header>
+<div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M21 3H3v26h22V17"/><path stroke="#8a3c28" stroke-width="3.5" d="m9 13 6 7L30 4"/></svg>claim-check</div>
+<div class="tools"><span id="fake" hidden>Fake model</span><button id="again" hidden>New check</button></div>
+</header>
+<section id="start">
+<h1>What has been tested <br><em>in people?</em></h1>
+<form><input aria-label="Health claim" required autocomplete="off" placeholder="BPC-157 helps a sore elbow"><button class="primary">Check it <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></button></form>
+<p class="hint">One substance and what it should do. Name the form if it matters, such as collagen supplements.</p>
+<div id="notice" role="alert"></div>
+<div class="saved"><div class="kicker">Saved results</div><div id="links"></div></div>
+</section>
+<section id="progress" aria-live="polite" hidden>
+<h2 id="working"></h2>
+<div class="step"><b id="total">…</b> papers mention it</div>
+<div class="step"><b id="reading">…</b> could be about people. Reading them now.</div>
+<div class="dots" id="live" aria-hidden="true"></div>
+<div class="step"><b id="quotes">…</b> quotes match the paper word for word</div>
+<button id="stop">Stop check</button>
+</section>
+<section id="result" hidden>
+<div class="meta"><span id="stamp"></span><span id="mode"></span></div>
+<p id="claim"></p>
+<h1 id="label"></h1>
+<p id="tally"></p>
+<p id="limits">This doesn't check side effects. Finding no study doesn't show that it works, or that it doesn't.</p>
+<div class="dots" id="dots" role="img"></div>
+<div class="key" id="key"></div>
+<p id="read"></p>
+<ul id="facts-now"></ul>
+<div class="audit"><strong id="confirmed"></strong><span id="retracted"></span></div>
+<details id="method"><summary>How it works</summary><div id="facts"></div></details>
+<div id="papers"></div>
+<footer>
+<p>I don't give doses, injection advice or places to buy. Ask a doctor or a pharmacist who knows your history.</p>
+</footer>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id)
+const set=(id,t)=>$(id).textContent=t
+const add=(parent,tag,t='')=>{
+  const node=document.createElement(tag)
+  node.textContent=t
+  parent.append(node)
+  return node
+}
+const fmt=n=>n.toLocaleString('en-US')
+const count=(n,one,many)=>fmt(n)+' '+(n===1?one:many)
+const date=t=>new Date(t).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})
+const post=(url,data={})=>fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
+const SORTS={claim:'tested this in people',people:'people, other questions',other:'reviews and others',lab:'animals or cells'}
+function view(name){
+  for(const id of ['start','result','progress']) $(id).hidden=id!==name
+  $('again').hidden=name!=='result'
+  $('fake').hidden=name==='result'||!fake
+  window.scrollTo(0,0)
+}
+function dots(id,sorts){
+  const box=$(id)
+  box.className='dots'+(sorts.length>150?' most':sorts.length>70?' many':'')
+  while(box.children.length>sorts.length) box.lastChild.remove()
+  while(box.children.length<sorts.length) add(box,'i')
+  sorts.forEach((s,i)=>{box.children[i].className=s})
+}
+let fake=false
+fetch('/model').then(r=>r.json()).then(mode=>{
+  fake=mode==='fake'
+  $('fake').hidden=!fake||!$('result').hidden
+}).catch(()=>{})
+async function list(){
+  try{
+    const records=await (await fetch('/runs')).json()
+    $('links').replaceChildren()
+    for(const r of records){
+      const link=add($('links'),'a')
+      link.href='#result'
+      add(link,'span',r.claim)
+      add(link,'span',(r.fake?'Example · ':'')+date(r.checked)+'   →')
+      link.onclick=e=>{e.preventDefault(); show(r,true)}
+    }
+  }catch{set('links','Saved results are unavailable.')}
+}
+function study(box,s){
+  const row=add(box,'article')
+  const info=add(row,'div')
+  add(info,'strong',[s.year,s.pooled?'systematic review':s.kind].filter(Boolean).join(' · '))
+  if(!s.pooled&&s.people){
+    const more=add(info,'details')
+    add(more,'summary',count(s.people,'person','people'))
+    add(more,'p','“'+s.people_quote+'”')
+  }else if(!s.pooled) add(info,'span','total not confirmed')
+  const body=add(row,'div')
+  if(s.direction) add(body,'strong',{supports:'Supports the claim','does not support':'Does not support the claim',mixed:'Mixed result',unclear:'Unclear result'}[s.direction])
+  add(body,'blockquote',s.finding_quote?'“'+s.finding_quote+'”':'No quote we could confirm.')
+  if(/^[0-9]+$/.test(s.pmid)) Object.assign(add(body,'a',s.title||'Read on PubMed'),{href:'https://pubmed.ncbi.nlm.nih.gov/'+s.pmid+'/',target:'_blank',rel:'noopener'})
+}
+function show(r,saved){
+  const c=r.counts
+  set('stamp',saved?'Checked on '+date(r.checked)+' at '+new Date(r.checked).toTimeString().slice(0,5):'Checked just now')
+  set('mode',r.fake?'Example with a fake model':'')
+  set('claim',r.claim)
+  set('label',r.label)
+  set('tally',r.tally)
+  const mixtures=r.studies.filter(s=>s.mixture)
+  const all=Object.keys(SORTS).flatMap(k=>Array(r.sorts[k]).fill(k))
+  dots('dots',all)
+  $('dots').setAttribute('aria-label',all.length+' papers read')
+  $('key').replaceChildren()
+  for(const k in SORTS){
+    const item=add($('key'),'span')
+    add(item,'i').className=k
+    const mixed=k==='people'?mixtures.length:0
+    add(item,'b',fmt(r.sorts[k]-mixed))
+    item.append(' '+SORTS[k])
+    if(mixed){
+      add(item,'b',fmt(mixed))
+      item.append(' food or mixture')
+    }
+  }
+  const read=c.read-r.unread
+  set('read',(c.complete?`Each dot is a paper. We read ${r.unread?fmt(read)+' of the '+fmt(c.read):'all '+fmt(read)} abstracts on PubMed that could be about people, out of ${count(c.papers,'paper','papers')} that mention it. `
+    :`Each dot is a paper. We read the ${fmt(read)} best matches of ${fmt(c.possible)} abstracts on PubMed that could be about people. Another check can pick others, so the numbers can change. `)
+    +'Full papers and meeting abstracts are not included.')
+  $('facts-now').replaceChildren()
+  const names=add($('facts-now'),'li','Searched as '+r.words.names.join(', ')+'.')
+  if((r.words.dropped||[]).length) names.append(' Left out, because it can mean something else: '+r.words.dropped.join(', ')+'.')
+  if((r.words.confused||[]).length) names.append(' Not the same: '+r.words.confused.join(', ')+'.')
+  for(const gap of r.gaps) add($('facts-now'),'li',gap)
+  if(r.share) add($('facts-now'),'li',r.share).className='strong'
+  set('confirmed',`${r.confirmed} of ${r.offered} quotes match the paper word for word`+(r.discarded?`. ${r.discarded} thrown out.`:'.'))
+  set('retracted',c.retracted?count(c.retracted,'retracted paper','retracted papers')+' left out':'')
+  const facts=$('facts')
+  $('method').open=false
+  facts.replaceChildren()
+  add(facts,'p','The model picks search words, sorts each paper and copies sentences. Code checks every copied sentence and number against the abstract, counts, and picks the headline. The sorting is the model\u2019s reading, so open the papers before you rely on it.')
+  add(facts,'p','PubMed files most papers under people, animals or lab work. We read those filed under people and those not filed yet, and left out the rest. Amounts are hidden.')
+  add(facts,'p','Several papers can describe one trial, so we never add up participants.')
+  if(c.registered&&/^https:\/\/clinicaltrials\.gov\/search\?(intr|term)=/.test(c.registry_url)){
+    add(add(facts,'p','Registered studies: '),'a',fmt(c.registered)+' on ClinicalTrials.gov').href=c.registry_url
+  }
+  const papers=$('papers')
+  papers.replaceChildren()
+  if(r.reviews.length) add(papers,'h2','Reviews of many studies')
+  r.reviews.forEach(s=>study(papers,s))
+  for(const [heading,group] of [
+    ['Studies of this claim',r.studies.filter(s=>s.tests)],
+    ['Given in a food or a mixture',mixtures],
+    ['Other studies in people',r.studies.filter(s=>!s.tests&&!s.mixture)]
+  ]){
+    if(!group.length) continue
+    add(papers,'h2',heading)
+    if(group===mixtures) add(papers,'p',"They measured this effect, but not of the substance alone, so they don't count here.")
+    group.slice(0,6).forEach(s=>study(papers,s))
+    if(group.length>6){
+      const more=add(papers,'details')
+      more.className='more'
+      add(more,'summary',`Show ${group.length-6} more`)
+      group.slice(6).forEach(s=>study(more,s))
+    }
+  }
+  view('result')
+}
+function home(message=''){
+  set('notice',message)
+  if(message==='A check is already running.'){
+    const button=add($('notice'),'button','Stop it')
+    button.onclick=async()=>{await post('/stop').catch(()=>{});home('Stopped. You can start a new check in a moment.')}
+  }
+  view('start')
+  list()
+}
+$('again').onclick=()=>{home();document.querySelector('input').select()}
+$('stop').onclick=async()=>{
+  set('stop','Stopping…')
+  try{await post('/stop')}catch{set('stop','Try stopping again')}
+}
+document.querySelector('form').onsubmit=async e=>{
+  e.preventDefault()
+  const claim=document.querySelector('input').value
+  if(claim.trim().length>500) return home('Please keep the claim under 500 characters.')
+  try{sessionStorage.claim=claim}catch{}
+  set('working',claim)
+  for(const id of ['total','reading','quotes']) set(id,'…')
+  dots('live',[])
+  set('stop','Stop check')
+  view('progress')
+  try{
+    const response=await post('/run',{claim})
+    const reader=response.body.pipeThrough(new TextDecoderStream()).getReader()
+    let buffer=''
+    while(true){
+      const part=await reader.read()
+      if(part.done) break
+      const lines=(buffer+part.value).split('\n')
+      buffer=lines.pop()
+      for(const line of lines){
+        const {event,value}=JSON.parse(line)
+        if(event==='papers') set('total',fmt(value))
+        if(event==='reading'){set('reading',value); dots('live',Array(value).fill(''))}
+        if(event==='dots') dots('live',value)
+        if(event==='quotes') set('quotes',value.join(' of '))
+        if(event==='result'){
+          if(value.status==='done') show(value,false)
+          else home(value.message)
+          return
+        }
+      }
+    }
+  }catch{}
+  home("We couldn't finish. Lost the connection to the local server.")
+}
+try{document.querySelector('input').value=sessionStorage.claim||''}catch{}
+list()
+</script>

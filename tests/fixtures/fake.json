@@ -1,0 +1,87 @@
+{
+  "claim": "Vellune-9 improves balance",
+  "words": {
+    "refuse": false,
+    "is_claim": true,
+    "names": [
+      "Vellune-9",
+      "Vellune9",
+      "QZ-84"
+    ],
+    "confused": [
+      "Vellune-4"
+    ],
+    "effects": [
+      "balance",
+      "stability"
+    ]
+  },
+  "answers": {
+    "990000001": {
+      "given_to_people": true,
+      "kind": "no comparison group",
+      "people": 16,
+      "people_quote": "We followed 16 people who ate fish containing Vellune-9.",
+      "tests_this_claim": true,
+      "finding_quote": "Balance improved after the fish diet.",
+      "direction": "supports",
+      "pmid": "990000001",
+      "substance_itself": false
+    },
+    "990000002": {
+      "given_to_people": true,
+      "kind": "no comparison group",
+      "people": 23,
+      "people_quote": "We gave 23 people a drink with caffeine and Vellune-9.",
+      "tests_this_claim": true,
+      "finding_quote": "The drink did not improve balance.",
+      "direction": "does not support",
+      "pmid": "990000002",
+      "substance_itself": false
+    },
+    "990000003": {
+      "given_to_people": true,
+      "kind": "no comparison group",
+      "people": 8,
+      "people_quote": "We followed 8 people who took Vellune-9.",
+      "tests_this_claim": false,
+      "finding_quote": "Recall scores varied between visits.",
+      "direction": "unclear",
+      "pmid": "990000003",
+      "substance_itself": true
+    },
+    "990000004": {
+      "given_to_people": false,
+      "kind": "review",
+      "people": null,
+      "people_quote": null,
+      "tests_this_claim": true,
+      "finding_quote": "The reports did not settle whether Vellune-9 improved balance.",
+      "direction": "unclear",
+      "pmid": "990000004",
+      "substance_itself": false
+    },
+    "990000005": {
+      "given_to_people": false,
+      "kind": "animal or lab",
+      "people": null,
+      "people_quote": null,
+      "tests_this_claim": false,
+      "finding_quote": null,
+      "direction": "unclear",
+      "pmid": "990000005",
+      "substance_itself": false
+    }
+  },
+  "default": {
+    "given_to_people": false,
+    "kind": "other",
+    "people": null,
+    "people_quote": null,
+    "tests_this_claim": false,
+    "finding_quote": null,
+    "direction": "unclear",
+    "substance_itself": false
+  },
+  "same": []
+}
